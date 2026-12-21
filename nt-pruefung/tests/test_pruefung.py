@@ -81,7 +81,7 @@ def test_nt09_mit_nt10_positionen_wird_gestoppt(tmp_path, eingang09):
               ["Pos. 90.10.40: anerkannt – 3.021,39 €"])
     freigabe, bericht = pruefe("edg", fb, eingang09, mit_llm=False)
     assert not freigabe
-    assert {"R4", "R5"} <= regeln(bericht)
+    assert {"R4", "R5", "R9"} <= regeln(bericht)
 
 
 def test_vermischter_eingang_wird_gestoppt(tmp_path, eingang09):

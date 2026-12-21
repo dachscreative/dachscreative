@@ -19,6 +19,7 @@ antwortet, gibt es keine Freigabe.
 | R5 | Jede Positionsnummer und jeder Betrag aus Abschnitt 2 und 4 steht im Nachtragsangebot |
 | R6 | Abschnitt 4 entscheidet nur über angebotene Positionen, nie über mehr als angeboten |
 | R7 | Ergebnis vorhanden und passend zu den anerkannten Beträgen |
+| R9 | Positionen der Form 90.NN.xxxx gehören zur Gruppe des eigenen NT (90.09.* = NT09, 90.10.* = NT10) |
 | R8 | Der Graph hat nur Quellen aus dem aktuellen Eingang benutzt (falls `--quellen` übergeben wird) |
 | Q1–Q5 | Beide Modelle: Befund ok, Nachtragsnummer und Angebotssumme laut Eingang passen, Positionen stehen im Eingang und passen zum Thema, beide Modelle sind sich einig |
 

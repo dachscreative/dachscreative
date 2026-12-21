@@ -88,6 +88,12 @@ def pruefe_regeln(fb, eingang, quellen=None):
     elif "abzulehnen" in ergebnis and anerkannt > 0:
         fehler("R7", f"Ergebnis '{fb.ergebnis}', aber {euro_text(anerkannt)} € anerkannt")
 
+    # R9: Nachtragspositionen sind nach NT gruppiert (90.09.xxxx = NT09, 90.10.xx = NT10).
+    for p in fb.positionen_nachtrag + fb.positionen_entscheidung:
+        m = re.match(r"90\.0*(\d{1,3})\.", p.pos_nr)
+        if m and m.group(1) != fb.nt_nr:
+            fehler("R9", f"Pos. {p.pos_nr} gehört zur Gruppe von NT{int(m.group(1)):02d}, nicht zu NT{int(fb.nt_nr):02d}")
+
     # R8: Der Graph hat nur Abschnitte aus dem aktuellen Eingang benutzt.
     if quellen is not None:
         erlaubt = {str(d.pfad) for d in eingang.dateien} | {d.sha256 for d in eingang.dateien}
