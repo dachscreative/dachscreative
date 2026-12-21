@@ -24,6 +24,13 @@ def _nt_nummern(text):
     return {m.group(1) for m in NT_NR.finditer(text)}
 
 
+_OZ_RE = re.compile(r"(?<![\d.,])\d+(?:\.\d+){2,}")
+
+
+def _oz(nr: str) -> tuple:
+    return tuple(int(t) for t in nr.strip(".").split("."))
+
+
 def pruefe_regeln(fb, eingang, quellen=None):
     """`quellen`: optional die Dateipfade/Hashes, aus denen der Graph Abschnitte abgerufen hat."""
     befunde = []
@@ -65,8 +72,10 @@ def pruefe_regeln(fb, eingang, quellen=None):
                      f"{euro_text(fb.wert_angeboten)} €")
 
     # R5: Jede Position (Nummer und Betrag) steht im Nachtragsangebot.
+    # Ordnungszahlen werden je Stufe als Zahl verglichen: 90.09.0010 = 90.9.10.
+    oz_eingang = {_oz(m) for m in _OZ_RE.findall(eingang.text)}
     for p in fb.positionen_nachtrag + fb.positionen_entscheidung:
-        if p.pos_nr not in eingang.text:
+        if p.pos_nr not in eingang.text and _oz(p.pos_nr) not in oz_eingang:
             fehler("R5", f"Pos. {p.pos_nr} ({p.text}) steht nicht im Nachtragsangebot")
         elif euro_text(p.betrag) not in eingang.text:
             fehler("R5", f"Pos. {p.pos_nr}: Betrag {euro_text(p.betrag)} € steht nicht im Nachtragsangebot")

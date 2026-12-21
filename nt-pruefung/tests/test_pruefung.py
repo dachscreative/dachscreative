@@ -154,3 +154,23 @@ def test_stn_sauber_wird_freigegeben(tmp_path):
                 "positionen": [], "befund": "ok", "gruende": []}
     freigabe, bericht = pruefe("stn", stn, ordner, chat=chat)
     assert freigabe, bericht["befunde"]
+
+
+def test_oz_schreibweise_im_angebot_wird_erkannt(tmp_path):
+    """Angebot schreibt 90.9.10., Formblatt 90.09.0010 – gleiche Position."""
+    ordner = tmp_path / "eingang"
+    ordner.mkdir()
+    (ordner / "NA09.txt").write_text(
+        "Nachtragsangebot Nr. 09\n90.9.10. Gleis absenken\n 1,000 psch 52.000,00 52.000,00\n"
+        "90.9.20. Stopfen\n 1,000 psch 35.202,31 35.202,31\nAngebotssumme netto 87.202,31\n", encoding="utf-8")
+    fb = tmp_path / "fb.docx"
+    formblatt(fb, "09", "87.202,31 €",
+              ["Pos. 90.09.0010 – Gleis absenken – 52.000,00 €", "Pos. 90.09.0020 – Stopfen – 35.202,31 €"],
+              ["Pos. 90.09.0010: anerkannt – 52.000,00 €", "Pos. 90.09.0020: anerkannt – 35.202,31 €"])
+    freigabe, bericht = pruefe("edg", fb, ordner, chat=ok_modell())
+    assert freigabe, bericht["befunde"]
+    # eine Position, die es im Angebot nicht gibt, fällt weiterhin auf
+    formblatt(fb, "09", "87.202,31 €",
+              ["Pos. 90.09.0030 – Fremd – 87.202,31 €"], ["Pos. 90.09.0030: anerkannt – 87.202,31 €"])
+    freigabe, bericht = pruefe("edg", fb, ordner, chat=ok_modell())
+    assert not freigabe and "R5" in regeln(bericht)
