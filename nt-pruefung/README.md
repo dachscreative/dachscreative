@@ -16,7 +16,7 @@ antwortet, gibt es keine Freigabe.
 | R2 | Nachtragsnummer, Wert angeboten und eine gültige Anspruchsgrundlage sind vorhanden |
 | R3 | Der angebotene Wert steht so in den Eingangsdokumenten |
 | R4 | Summe der Positionen in Abschnitt 2 = Wert angeboten |
-| R5 | Jede Positionsnummer und jeder Betrag aus Abschnitt 2 und 4 steht im Nachtragsangebot |
+| R5 | Jede Positionsnummer und jeder Betrag aus Abschnitt 2 und 4 steht im Nachtragsangebot; Ordnungszahlen werden je Stufe verglichen (90.09.0010 = 90.9.10.) |
 | R6 | Abschnitt 4 entscheidet nur über angebotene Positionen, nie über mehr als angeboten |
 | R7 | Ergebnis vorhanden und passend zu den anerkannten Beträgen |
 | R9 | Positionen der Form 90.NN.xxxx gehören zur Gruppe des eigenen NT (90.09.* = NT09, 90.10.* = NT10) |
